@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="전국 지자체의 CCTV·통합관제 관련 유지보수 계약, 입찰공고, 발주계획을 조회합니다.">
+  <title>전국 지자체 유지보수 검색</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>전국 지자체 유지보수 검색</h1>
+      <p>CCTV·통합관제·스마트시티 관련 계약, 입찰공고, 발주계획을 조회합니다.</p>
+    </header>
+    <nav aria-label="조달 단계">
+      <button type="button" data-stage="contracts" aria-pressed="true">계약내역</button>
+      <button type="button" data-stage="notices" aria-pressed="false">입찰공고</button>
+      <button type="button" data-stage="plans" aria-pressed="false">발주계획</button>
+    </nav>
+    <section class="card" aria-labelledby="filters-heading">
+      <h2 id="filters-heading">검색 조건</h2>
+      <form id="filters">
+        <div class="fields">
+          <label>검색어 <input name="query" type="search" placeholder="사업명·기관·업체" maxlength="160"></label>
+          <label>지역 <select name="region"><option value="">전체 지역</option></select></label>
+          <label>시작일 <input name="start" type="date"></label>
+          <label>종료일 <input name="end" type="date"></label>
+        </div>
+        <div class="actions">
+          <button class="primary" type="submit">검색</button>
+          <button type="reset">초기화</button>
+          <button type="button" id="download" disabled>CSV 다운로드</button>
+        </div>
+      </form>
+    </section>
+    <section class="card" aria-labelledby="result-heading">
+      <div class="heading"><h2 id="result-heading">계약내역</h2><p id="status" role="status">자료를 불러오는 중입니다.</p></div>
+      <div class="pager" aria-label="페이지 이동">
+        <button type="button" id="first" aria-label="첫 페이지" disabled>«</button>
+        <button type="button" id="prev" aria-label="이전 페이지" disabled>‹</button>
+        <span id="page-number" aria-live="polite"></span>
+        <button type="button" id="next" aria-label="다음 페이지" disabled>›</button>
+        <button type="button" id="last" aria-label="마지막 페이지" disabled>»</button>
+        <label>페이지당 <select id="page-size"><option value="30">30건</option><option value="50">50건</option><option value="100">100건</option></select></label>
+        <span id="amount"></span>
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="조달 검색 결과"><table><thead id="columns"></thead><tbody id="rows"></tbody></table></div>
+      <p id="footnote"></p>
+    </section>
+  </main>
+</body>
+</html>
