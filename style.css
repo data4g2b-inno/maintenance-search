@@ -1,22 +1,43 @@
-:root { color-scheme: light; font-family: system-ui, "Malgun Gothic", sans-serif; color: #182837; background: #edf3f5; }
+:root { color-scheme: light; font-family: system-ui, "Malgun Gothic", sans-serif; color: #1a2b43; background: #f2f5fa; }
 * { box-sizing: border-box; }
 body { margin: 0; }
-main { width: min(1440px, 100%); margin: 0 auto; padding: clamp(16px, 3vw, 42px); }
-header { background: linear-gradient(115deg, #113349, #146c66); color: white; padding: clamp(24px, 4vw, 52px); border-radius: 18px; }
-h1 { margin: 0; font-size: clamp(26px, 4vw, 44px); letter-spacing: -.04em; }
-header p { margin: 12px 0 0; color: #d6ecec; line-height: 1.6; }
+main { width: min(1440px, 100%); margin: 0 auto; padding: clamp(16px, 3vw, 34px); }
+header { background: linear-gradient(115deg, #142e53, #235592); color: white; padding: clamp(20px, 3vw, 38px); border-radius: 16px; }
+h1 { margin: 0; font-size: clamp(24px, 3vw, 36px); letter-spacing: -.04em; }
+header p { margin: 9px 0 0; color: #dbe8fa; line-height: 1.5; }
 h2 { margin: 0; font-size: 19px; letter-spacing: -.03em; }
 nav, .actions, .pager { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 nav { margin: 18px 0; }
-.card { padding: clamp(16px, 2vw, 24px); margin-block: 14px; background: white; border: 1px solid #d9e3e8; border-radius: 16px; }
+.card { padding: clamp(14px, 2vw, 22px); margin-block: 14px; background: white; border: 1px solid #dce5ef; border-radius: 14px; }
 .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 12px; margin: 14px 0; }
 [hidden] { display: none !important; }
-.contract-views { margin-top: -8px; }
-.contract-views button[aria-pressed="true"] { background: #e1f4ef; border-color: #88bbb2; color: #164e47; }
+.region-options { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+.region-options button { padding: 6px 10px; font-size: 13px; }
+.region-options button[aria-pressed="true"], .contract-views button[aria-pressed="true"] { background: #e6eefc; border-color: #8bade0; color: #193d72; }
+.district-select { margin-top: 12px; display: flex; gap: 8px; align-items: center; }
+.district-select select { max-width: min(100%, 260px); }
+.overview { margin: 21px 0 16px; }
+.overview .heading { margin-bottom: 10px; }
+.metrics { display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; margin: 0 0 14px; }
+.metrics > div { background: white; border: 1px solid #dce5ef; border-radius: 12px; padding: 13px 16px; }
+.metrics dt, .history-banner dt { color:#4a607a; font-size: 13px; font-weight: 600; }
+.metrics dd, .history-banner dd { margin: 3px 0 0; font-weight: 760; font-size: clamp(17px, 2.2vw, 25px); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.metrics > div:nth-child(2) dd { color:#176a53; }
+.metrics > div:nth-child(3) dd { color:#8d4c19; }
+.history-banner { display:flex; flex-wrap:wrap; align-items:center; gap: 12px 24px; background: #f6f0fe; border: 1px solid #dfd3f1; border-radius: 12px; padding: 12px 16px; }
+.history-banner .heading { display: grid; gap: 2px; margin: 0; }
+.history-banner h2 { color:#543878; font-size: 17px; }
+.history-banner dl { display:flex; flex-wrap:wrap; gap: 12px 26px; margin: 0; }
+.history-banner dd { color:#543878; font-size: 19px; }
+.history-banner button { margin-left:auto; }
+.results { scroll-margin-top: 12px; }
+.contract-views { margin: 0 0 13px; }
+.result-top { display:flex; justify-content:space-between; gap: 8px; align-items:center; flex-wrap:wrap; }
+.filters-panel { background: #f7f9fd; border-radius: 9px; padding: 10px 12px; margin-top: 12px; }
 label { display: grid; gap: 5px; font-size: 13px; color: #365163; }
 button, input, select { font: inherit; color: inherit; background: white; border: 1px solid #b9cbd4; border-radius: 8px; padding: 9px 12px; min-width: 0; }
 button { cursor: pointer; font-weight: 650; }
-button.primary, nav button[aria-pressed="true"] { background: #135e5a; color: white; border-color: #135e5a; }
+button.primary, nav[aria-label="조달 단계"] button[aria-pressed="true"] { background: #235592; color: white; border-color: #235592; }
 button:disabled { opacity: .45; cursor: default; }
 :focus-visible { outline: 3px solid #168776; outline-offset: 2px; }
 .heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 16px; }
@@ -27,11 +48,12 @@ button:disabled { opacity: .45; cursor: default; }
 #amount { margin-left: auto; color: #355566; }
 .table-wrap { overflow-x: auto; border: 1px solid #e0e9ed; border-radius: 10px; }
 table { border-collapse: collapse; width: 100%; min-width: 800px; text-align: left; font-size: 13px; }
-th { background: #f1f6f8; }
+th { background: #eff4fa; color:#2e4665; }
 td, th { padding: 11px 12px; border-bottom: 1px solid #e3ecf0; vertical-align: top; }
 tr:last-child td { border-bottom: 0; }
-tr:hover td { background: #f6fbf9; }
-td:first-child, td.money, td.end { white-space: nowrap; font-variant-numeric: tabular-nums; }
+tr:hover td { background: #f5f8fd; }
+td.money, td.end { white-space: nowrap; font-variant-numeric: tabular-nums; }
+td.stage-title { font-weight: 650; min-width: 190px; }
 .money { text-align: right; }
 td a { color: #12645f; font-weight: 650; text-underline-offset: 3px; }
 td small { display: block; margin-top: 3px; color: #536c79; }
@@ -39,6 +61,9 @@ details summary { cursor: pointer; color: #12645f; font-weight: 650; }
 details ul { margin: 8px 0 0; padding-left: 20px; min-width: 220px; }
 details li + li { margin-top: 8px; }
 td small.running { color: #16645a; font-weight: 650; }
+.state-badge { display:inline-flex; width:fit-content; padding:2px 7px; border-radius:999px; color:#415875; background:#edf2f9; font-weight:650; }
+.state-badge.running { background:#e7f5ec; }
+.state-badge.expiring { color:#874619; background:#fbeddb; }
 #footnote { margin-top: 12px; }
-@media (max-width: 760px) { .fields { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 390px) { .fields { grid-template-columns: 1fr; } #amount { margin-left: 0; } }
+@media (max-width: 760px) { .fields, .metrics { grid-template-columns: 1fr 1fr; } .history-banner button { margin-left:0; } }
+@media (max-width: 390px) { .fields { grid-template-columns: 1fr; } .metrics { gap:7px; } .metrics > div { padding:9px; } #amount { margin-left: 0; } }

@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="전국 지자체의 CCTV·통합관제 관련 유지보수 계약, 입찰공고, 발주계획을 조회합니다.">
   <title>전국 지자체 유지보수 검색</title>
-  <link rel="stylesheet" href="style.css?v=2">
-  <script src="app.js?v=2" defer></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="app.js?v=3" defer></script>
 </head>
 <body>
   <main>
@@ -19,33 +19,50 @@
       <button type="button" data-stage="notices" aria-pressed="false">입찰공고</button>
       <button type="button" data-stage="plans" aria-pressed="false">발주계획</button>
     </nav>
-    <nav id="contract-views" class="contract-views" aria-label="계약 조회 방식">
-      <button type="button" data-view="current" aria-pressed="true">현재 유지보수 업체</button>
-      <button type="button" data-view="recent" aria-pressed="false">최근 계약내역</button>
-      <button type="button" data-view="long" aria-pressed="false">3년 이상 계약·반복 수주</button>
-    </nav>
-    <section class="card" aria-labelledby="filters-heading">
-      <h2 id="filters-heading">검색 조건</h2>
-      <form id="filters">
-        <div class="fields">
-          <label>검색어 <input name="query" type="search" placeholder="사업명·기관·업체" maxlength="160"></label>
-          <label>광역 지역 <select name="region"><option value="">전국</option></select></label>
-          <label>시·군·구 <select name="district"><option value="">전체 시·군·구</option></select></label>
-          <label>시작일 <input name="start" type="date"></label>
-          <label>종료일 <input name="end" type="date"></label>
-          <label id="history-filter" hidden>이력 구분 <select name="basis">
-            <option value="">전체</option><option value="continuous">3년 이상 수행기간</option><option value="repeat">3개 연도 이상 반복 수주</option><option value="active">현재 진행 계약 포함</option>
-          </select></label>
-        </div>
-        <div class="actions">
-          <button class="primary" type="submit">검색</button>
-          <button type="reset">초기화</button>
-          <button type="button" id="download" disabled>CSV 다운로드</button>
-        </div>
-      </form>
+    <section class="card region-card" aria-labelledby="regions-heading">
+      <div class="heading"><h2 id="regions-heading">지역 선택</h2><p id="selected-area">전국</p></div>
+      <div id="region-options" class="region-options" role="group" aria-label="광역 지역"></div>
+      <label class="district-select">시·군·구 <select form="filters" name="district"><option value="">전체 시·군·구</option></select></label>
     </section>
-    <section class="card" aria-labelledby="result-heading">
-      <div class="heading"><h2 id="result-heading">계약내역</h2><p id="status" role="status">자료를 불러오는 중입니다.</p></div>
+    <section id="contract-overview" class="overview" aria-labelledby="overview-heading" hidden>
+      <div class="heading"><h2 id="overview-heading">계약 현황</h2><p id="overview-period"></p></div>
+      <dl class="metrics">
+        <div><dt>전체 계약 기록</dt><dd id="overview-total">—</dd></div>
+        <div><dt>진행 중 계약</dt><dd id="overview-current">—</dd></div>
+        <div><dt>3개월 내 만료 예정</dt><dd id="overview-expiring">—</dd></div>
+        <div><dt>계약 기록 금액 합계</dt><dd id="overview-amount">—</dd></div>
+      </dl>
+      <div class="history-banner">
+        <div class="heading"><h2>장기계약·반복 수주</h2><p>같은 지자체·업체의 유사 사업 기준</p></div>
+        <dl><div><dt>수행기간 3년 이상</dt><dd id="overview-duration">—</dd></div><div><dt>3개 연도 이상 반복</dt><dd id="overview-repeat">—</dd></div></dl>
+        <button type="button" id="show-history" class="primary">상세 보기</button>
+      </div>
+    </section>
+    <section class="card results" id="results" aria-labelledby="result-heading">
+      <nav id="contract-views" class="contract-views" aria-label="계약 조회 방식">
+        <button type="button" data-view="current" aria-pressed="true">현재 유지보수 업체</button>
+        <button type="button" data-view="recent" aria-pressed="false">최근 계약내역</button>
+        <button type="button" data-view="long" aria-pressed="false">3년 이상 계약·반복 수주</button>
+      </nav>
+      <div class="result-top">
+        <div class="heading"><h2 id="result-heading">계약내역</h2><p id="status" role="status">자료를 불러오는 중입니다.</p></div>
+        <button type="button" id="download" disabled>CSV 다운로드</button>
+      </div>
+      <details class="filters-panel" id="filter-panel">
+        <summary>세부 검색 조건</summary>
+        <form id="filters">
+          <input name="region" type="hidden">
+          <div class="fields">
+            <label>검색어 <input name="query" type="search" placeholder="사업명·기관·업체" maxlength="160"></label>
+            <label>시작일 <input name="start" type="date"></label>
+            <label>종료일 <input name="end" type="date"></label>
+            <label id="history-filter" hidden>이력 구분 <select name="basis">
+              <option value="">전체</option><option value="continuous">3년 이상 수행기간</option><option value="repeat">3개 연도 이상 반복 수주</option><option value="active">현재 진행 계약 포함</option>
+            </select></label>
+          </div>
+          <div class="actions"><button class="primary" type="submit">검색</button><button type="reset">조건 초기화</button></div>
+        </form>
+      </details>
       <div class="pager" aria-label="페이지 이동">
         <button type="button" id="first" aria-label="첫 페이지" disabled>«</button>
         <button type="button" id="prev" aria-label="이전 페이지" disabled>‹</button>
